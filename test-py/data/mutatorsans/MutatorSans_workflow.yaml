@@ -1,0 +1,6 @@
+steps:
+  - input: fontra-read
+    source: "MutatorSans.designspace"
+  - filter: subset-glyphs
+    glyphNames: ["A", "B", "C"]
+    dropGlyphNames: ["C"]

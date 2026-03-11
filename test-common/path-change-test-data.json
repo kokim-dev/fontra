@@ -1,0 +1,361 @@
+{
+  "inputPaths": {
+    "emptyPath": [],
+    "oneContour": [
+      {
+        "points": [
+          {
+            "x": 10,
+            "y": 20
+          }
+        ],
+        "isClosed": false
+      }
+    ],
+    "twoContours": [
+      {
+        "points": [
+          {
+            "x": 10,
+            "y": 20
+          }
+        ],
+        "isClosed": false
+      },
+      {
+        "points": [
+          {
+            "x": 60,
+            "y": 50
+          }
+        ],
+        "isClosed": false
+      }
+    ],
+    "twoContoursMorePoints": [
+      {
+        "points": [
+          {
+            "x": 10,
+            "y": 20
+          },
+          {
+            "x": 16,
+            "y": 22
+          }
+        ],
+        "isClosed": false
+      },
+      {
+        "points": [
+          {
+            "x": 60,
+            "y": 50
+          },
+          {
+            "x": 63,
+            "y": 51
+          }
+        ],
+        "isClosed": false
+      }
+    ]
+  },
+  "tests": [
+    {
+      "testName": "insertContour",
+      "inputPathName": "emptyPath",
+      "change": {
+        "f": "insertContour",
+        "a": [
+          0,
+          {
+            "coordinates": [10, 20],
+            "pointTypes": [0],
+            "isClosed": false
+          }
+        ]
+      },
+      "expectedPath": [
+        {
+          "points": [
+            {
+              "x": 10,
+              "y": 20
+            }
+          ],
+          "isClosed": false
+        }
+      ]
+    },
+    {
+      "testName": "deleteContour",
+      "inputPathName": "oneContour",
+      "change": {
+        "f": "deleteContour",
+        "a": [0]
+      },
+      "expectedPath": []
+    },
+    {
+      "testName": "deleteContour 2",
+      "inputPathName": "twoContours",
+      "change": {
+        "f": "deleteContour",
+        "a": [1]
+      },
+      "expectedPath": [
+        {
+          "points": [
+            {
+              "x": 10,
+              "y": 20
+            }
+          ],
+          "isClosed": false
+        }
+      ]
+    },
+    {
+      "testName": "set coordinates",
+      "inputPathName": "oneContour",
+      "change": {
+        "f": "=xy",
+        "a": [0, 12, 13]
+      },
+      "expectedPath": [
+        {
+          "points": [
+            {
+              "x": 12,
+              "y": 13
+            }
+          ],
+          "isClosed": false
+        }
+      ]
+    },
+    {
+      "testName": "delete point",
+      "inputPathName": "oneContour",
+      "change": {
+        "f": "deletePoint",
+        "a": [0, 0]
+      },
+      "expectedPath": [
+        {
+          "points": [],
+          "isClosed": false
+        }
+      ]
+    },
+    {
+      "testName": "delete point 2",
+      "inputPathName": "twoContours",
+      "change": {
+        "f": "deletePoint",
+        "a": [1, 0]
+      },
+      "expectedPath": [
+        {
+          "points": [
+            {
+              "x": 10,
+              "y": 20
+            }
+          ],
+          "isClosed": false
+        },
+        {
+          "points": [],
+          "isClosed": false
+        }
+      ]
+    },
+    {
+      "testName": "delete point 3",
+      "inputPathName": "twoContoursMorePoints",
+      "change": {
+        "c": [
+          {
+            "f": "deletePoint",
+            "a": [1, 0]
+          },
+          {
+            "f": "deletePoint",
+            "a": [0, 0]
+          }
+        ]
+      },
+      "expectedPath": [
+        {
+          "points": [
+            {
+              "x": 16,
+              "y": 22
+            }
+          ],
+          "isClosed": false
+        },
+        {
+          "points": [
+            {
+              "x": 63,
+              "y": 51
+            }
+          ],
+          "isClosed": false
+        }
+      ]
+    },
+    {
+      "testName": "insert point 1",
+      "inputPathName": "oneContour",
+      "change": {
+        "f": "insertPoint",
+        "a": [
+          0,
+          0,
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      "expectedPath": [
+        {
+          "points": [
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 10,
+              "y": 20
+            }
+          ],
+          "isClosed": false
+        }
+      ]
+    },
+    {
+      "testName": "insert point 2",
+      "inputPathName": "oneContour",
+      "change": {
+        "f": "insertPoint",
+        "a": [
+          0,
+          1,
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      "expectedPath": [
+        {
+          "points": [
+            {
+              "x": 10,
+              "y": 20
+            },
+            {
+              "x": 4,
+              "y": 5
+            }
+          ],
+          "isClosed": false
+        }
+      ]
+    },
+    {
+      "testName": "appendPath",
+      "inputPathName": "emptyPath",
+      "change": {
+        "f": "appendPath",
+        "a": [
+          {
+            "contourInfo": [
+              {
+                "endPoint": 0,
+                "isClosed": false
+              },
+              {
+                "endPoint": 1,
+                "isClosed": false
+              }
+            ],
+            "coordinates": [101, 201, 202, 302],
+            "pointAttributes": null,
+            "pointTypes": [0, 0]
+          }
+        ]
+      },
+      "expectedPath": [
+        {
+          "points": [
+            {
+              "x": 101,
+              "y": 201
+            }
+          ],
+          "isClosed": false
+        },
+        {
+          "points": [
+            {
+              "x": 202,
+              "y": 302
+            }
+          ],
+          "isClosed": false
+        }
+      ]
+    },
+    {
+      "testName": "deleteNTrailingContours",
+      "inputPathName": "twoContours",
+      "change": {
+        "f": "deleteNTrailingContours",
+        "a": [2]
+      },
+      "expectedPath": []
+    },
+    {
+      "testName": "moveAllWithFirstPoint",
+      "inputPathName": "twoContoursMorePoints",
+      "change": {
+        "f": "moveAllWithFirstPoint",
+        "a": [11, 22]
+      },
+      "expectedPath": [
+        {
+          "points": [
+            {
+              "x": 11,
+              "y": 22
+            },
+            {
+              "x": 17,
+              "y": 24
+            }
+          ],
+          "isClosed": false
+        },
+        {
+          "points": [
+            {
+              "x": 61,
+              "y": 52
+            },
+            {
+              "x": 64,
+              "y": 53
+            }
+          ],
+          "isClosed": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+"name": "dot",
+"sources": [
+{
+"name": "LightCondensed",
+"layerName": "MutatorSansLightCondensed/foreground",
+"location": {
+"italic": 0,
+"weight": 150,
+"width": 0
+}
+},
+{
+"name": "BoldCondensed",
+"layerName": "MutatorSansBoldCondensed/foreground",
+"location": {
+"italic": 0,
+"weight": 850,
+"width": 0
+}
+},
+{
+"name": "LightWide",
+"layerName": "MutatorSansLightWide/foreground",
+"location": {
+"italic": 0,
+"weight": 150,
+"width": 1000
+}
+},
+{
+"name": "BoldWide",
+"layerName": "MutatorSansBoldWide/foreground",
+"location": {
+"italic": 0,
+"weight": 850,
+"width": 1000
+}
+}
+],
+"layers": {
+"MutatorSansBoldCondensed/foreground": {
+"glyph": {
+"path": {
+"contours": [
+{
+"points": [
+{
+"x": 45,
+"y": 630
+},
+{
+"x": 187.5,
+"y": 630
+},
+{
+"x": 187.5,
+"y": 723.75
+},
+{
+"x": 45,
+"y": 723.75
+}
+],
+"isClosed": true
+}
+]
+},
+"xAdvance": 232.5
+}
+},
+"MutatorSansBoldWide/foreground": {
+"glyph": {
+"path": {
+"contours": [
+{
+"points": [
+{
+"x": 45,
+"y": 630
+},
+{
+"x": 187.5,
+"y": 630
+},
+{
+"x": 187.5,
+"y": 723.75
+},
+{
+"x": 45,
+"y": 723.75
+}
+],
+"isClosed": true
+}
+]
+},
+"xAdvance": 232.5
+}
+},
+"MutatorSansLightCondensed/foreground": {
+"glyph": {
+"path": {
+"contours": [
+{
+"points": [
+{
+"x": 37.5,
+"y": 547.5
+},
+{
+"x": 67.5,
+"y": 547.5
+},
+{
+"x": 67.5,
+"y": 592.5
+},
+{
+"x": 37.5,
+"y": 592.5
+}
+],
+"isClosed": true
+}
+]
+},
+"xAdvance": 105
+}
+},
+"MutatorSansLightWide/foreground": {
+"glyph": {
+"path": {
+"contours": [
+{
+"points": [
+{
+"x": 37.5,
+"y": 547.5
+},
+{
+"x": 67.5,
+"y": 547.5
+},
+{
+"x": 67.5,
+"y": 592.5
+},
+{
+"x": 37.5,
+"y": 592.5
+}
+],
+"isClosed": true
+}
+]
+},
+"xAdvance": 105
+}
+}
+}
+}

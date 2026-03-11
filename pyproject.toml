@@ -1,0 +1,145 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+
+[project]
+name = "fontra"
+description = "A browser-based font editor"
+readme = "README.md"
+authors = [
+    { name = "Just van Rossum", email = "justvanrossum@gmail.com" }
+]
+keywords = ["font", "fonts"]
+license = {text = "GNU General Public License v3"}
+dependencies = [
+    "aiohttp==3.13.3",
+    "cattrs==26.1.0",
+    "fonttools[ufo,unicode,woff]==4.61.1",
+    "watchfiles==1.1.1",
+    "pyyaml==6.0.3",
+    "ufomerge==1.9.6",
+    "skia-pathops==0.9.2",
+    "pillow==12.1.1",
+    "ufo2ft==3.7.0",
+    "aiosignal==1.4.0",
+    "ufolib2==0.18.1",
+]
+dynamic = ["version"]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console",
+    "Environment :: Other Environment",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: JavaScript",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+]
+
+
+[project.urls]
+Documentation = "https://github.com/fontra/fontra#readme"
+Issues = "https://github.com/fontra/fontra/issues"
+Source = "https://github.com/fontra/fontra"
+
+
+[project.scripts]
+fontra = "fontra.__main__:main"
+fontra-copy = "fontra.backends.copy:main"
+fontra-workflow = "fontra.workflow.command:main"
+
+
+[project.entry-points."fontra.views"]
+editor = "fontra.client"
+fontoverview = "fontra.client"
+fontinfo = "fontra.client"
+applicationsettings = "fontra.client"
+
+
+[project.entry-points."fontra.projectmanagers"]
+filesystem = "fontra.filesystem.projectmanager:FileSystemProjectManagerFactory"
+
+
+[project.entry-points."fontra.webcontent"]
+localplugins = "fontra.localplugins"
+
+
+[project.entry-points."fontra.filesystem.backends"]
+designspace = "fontra.backends.designspace:DesignspaceBackend"
+ufo = "fontra.backends.designspace:UFOBackend"
+ttf = "fontra.backends.opentype:OTFBackend"
+otf = "fontra.backends.opentype:OTFBackend"
+ttx = "fontra.backends.opentype:TTXBackend"
+woff = "fontra.backends.opentype:OTFBackend"
+woff2 = "fontra.backends.opentype:OTFBackend"
+fontra = "fontra.backends.fontra:FontraBackend"
+yaml = "fontra.backends.workflow:WorkflowBackend"
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fontra"]
+# Items that are ignored in .gitignore, but are added in a build hook
+# and must be included in the wheel:
+artifacts = ["src/fontra/client/"]
+
+
+[tool.hatch.version]
+source = "vcs"
+
+
+[tool.hatch.build.hooks.custom]
+path = "scripts/bundler_build_hook.py"
+
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/fontra/_version.py"
+
+
+[tool.hatch.envs.default]
+dependencies = [
+  "pytest-asyncio",
+  "pytest-cov",
+  "pytest",
+]
+
+
+[tool.hatch.envs.default.scripts]
+pytest-cov = "pytest --cov-report=term-missing --cov-config=pyproject.toml --cov=src/fontra --cov=test-py"
+
+
+[[tool.hatch.envs.test.matrix]]
+python = ["310", "311"]
+
+
+[tool.coverage.run]
+branch = true
+parallel = true
+omit = [
+  "src/fontra/_version.py",
+]
+
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
+
+
+[tool.pytest.ini_options]
+testpaths = [
+    "test-py",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.mypy]
+ignore_missing_imports = true

@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="weight" minimum="100" maximum="900" default="100">
+      <map input="100" output="150"/>
+      <map input="900" output="850"/>
+    </axis>
+    <axis tag="wdth" name="width" minimum="0" maximum="1000" default="0"/>
+    <axis tag="ital" name="italic" values="0 1" default="0">
+      <labels>
+        <label uservalue="0" name="Upright" elidable="true" linkeduservalue="1"/>
+        <label uservalue="1" name="Italic"/>
+      </labels>
+    </axis>
+  </axes>
+  <rules>
+    <rule name="fold_I_serifs">
+      <conditionset>
+        <condition name="width" minimum="0" maximum="328"/>
+      </conditionset>
+      <sub name="I" with="I.narrow"/>
+    </rule>
+    <rule name="fold_S_terminals">
+      <conditionset>
+        <condition name="width" minimum="0" maximum="1000"/>
+        <condition name="weight" minimum="0" maximum="500"/>
+      </conditionset>
+      <sub name="S" with="S.closed"/>
+    </rule>
+  </rules>
+  <sources>
+    <source filename="MutatorSansLightCondensed.ufo" name="light-condensed" familyname="MutatorMathTest" stylename="LightCondensed">
+      <location>
+        <dimension name="weight" xvalue="150"/>
+        <dimension name="width" xvalue="0"/>
+        <dimension name="italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="MutatorSansBoldCondensed.ufo" name="bold-condensed" familyname="MutatorMathTest" stylename="BoldCondensed">
+      <location>
+        <dimension name="weight" xvalue="850"/>
+        <dimension name="width" xvalue="0"/>
+        <dimension name="italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="MutatorSansLightWide.ufo" name="light-wide" familyname="MutatorMathTest" stylename="LightWide">
+      <location>
+        <dimension name="weight" xvalue="150"/>
+        <dimension name="width" xvalue="1000"/>
+        <dimension name="italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="MutatorSansBoldWide.ufo" name="bold-wide" familyname="MutatorMathTest" stylename="BoldWide">
+      <location>
+        <dimension name="weight" xvalue="850"/>
+        <dimension name="width" xvalue="1000"/>
+        <dimension name="italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="MutatorSansLightCondensed.ufo" name="support.crossbar" familyname="MutatorMathTest" stylename="support.crossbar" layer="support.crossbar">
+      <location>
+        <dimension name="weight" xvalue="595"/>
+        <dimension name="width" xvalue="0"/>
+        <dimension name="italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="MutatorSansLightCondensed.ufo" name="support.S.wide" familyname="MutatorMathTest" stylename="support.S.wide" layer="support.S.wide">
+      <location>
+        <dimension name="weight" xvalue="595"/>
+        <dimension name="width" xvalue="1000"/>
+        <dimension name="italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="MutatorSansLightCondensed.ufo" name="support.S.middle" familyname="MutatorMathTest" stylename="support.S.middle" layer="support.S.middle">
+      <location>
+        <dimension name="weight" xvalue="595"/>
+        <dimension name="width" xvalue="569.078"/>
+        <dimension name="italic" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="MutatorSansLightCondensedItalic.ufo" name="light-condensed-italic" familyname="MutatorMathTest" stylename="LightCondensedItalic">
+      <location>
+        <dimension name="weight" xvalue="150"/>
+        <dimension name="width" xvalue="0"/>
+        <dimension name="italic" xvalue="1"/>
+      </location>
+    </source>
+  </sources>
+</designspace>

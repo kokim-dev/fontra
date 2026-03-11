@@ -1,0 +1,27 @@
+# humans who have contributed to this project
+# not listed in AUTHORS.txt
+
+Just van Rossum
+Gaëtan Baehr
+Jérémie Hornus
+Fabio Caccamo
+Nedislav Kamburov
+Roel Nieskens
+Nikolaus Waxweiler
+Fatih Erikli
+Olli Meier
+Hyunwoong Kang
+Herlan / navv-1
+Eleftherios Hytiroglou
+Mark Zhu
+Masaki Ando
+Johannes Abendroth
+Simon Cozens
+Khaled Hosny
+sintfar
+Aaron Ruan
+Qwerasd / qwerasd205
+Santhosh Thottingal
+NFSL2001 / NightFurySL2001
+Anirban Mitra
+Dec / 752986

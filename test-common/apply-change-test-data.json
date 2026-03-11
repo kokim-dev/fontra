@@ -1,0 +1,63 @@
+{
+  "inputData": {
+    "simpleArray": [1, 2, 3],
+    "nestedArray": [1, [2, 22, 33], 3]
+  },
+  "tests": [
+    {
+      "testName": "change simple array",
+      "inputDataName": "simpleArray",
+      "change": {
+        "f": "=",
+        "a": [1, 222]
+      },
+      "expectedData": [1, 222, 3]
+    },
+    {
+      "testName": "change nested array",
+      "inputDataName": "nestedArray",
+      "change": {
+        "p": [1],
+        "f": "=",
+        "a": [2, 444]
+      },
+      "expectedData": [1, [2, 22, 444], 3]
+    },
+    {
+      "testName": "multiple change nested array",
+      "inputDataName": "nestedArray",
+      "change": {
+        "p": [1],
+        "c": [
+          {
+            "f": "=",
+            "a": [0, 222]
+          },
+          {
+            "f": "=",
+            "a": [2, 444]
+          }
+        ]
+      },
+      "expectedData": [1, [222, 22, 444], 3]
+    },
+    {
+      "testName": "add mutable item, then modify",
+      "inputDataName": "simpleArray",
+      "change": {
+        "c": [
+          {
+            "a": [2, []],
+            "f": "="
+          },
+          {
+            "a": [0, 123],
+            "f": "+",
+            "p": [2]
+          }
+        ]
+      },
+      "expectedData": [1, 2, [123]]
+    }
+  ]
+}

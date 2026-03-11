@@ -1,0 +1,13 @@
+TYPE
+kern
+
+GROUPS1
+A;A;Adieresis
+
+GROUPS2
+A;A;Adieresis
+
+VALUES
+side1;side2;light-condensed;bold-condensed;light-wide;bold-wide;light-condensed-italic
+B;A;;-15.0;;;
+B;@A;;;-18.75;;

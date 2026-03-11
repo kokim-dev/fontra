@@ -1,0 +1,13 @@
+TYPE
+kern
+
+GROUPS1
+A;A
+
+GROUPS2
+A;A
+
+VALUES
+side1;side2;30916594;6c8db0dd;c196a981
+B;A;0;-8;-12
+B;@A;-10;-4;0
