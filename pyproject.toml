@@ -15,7 +15,7 @@ license = {text = "GNU General Public License v3"}
 dependencies = [
     "aiohttp==3.13.3",
     "cattrs==26.1.0",
-    "fonttools[ufo,unicode,woff]==4.61.1",
+    "fonttools[ufo,unicode,woff]==4.62.0",
     "watchfiles==1.1.1",
     "pyyaml==6.0.3",
     "ufomerge==1.9.6",
